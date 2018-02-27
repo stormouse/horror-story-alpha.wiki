@@ -24,11 +24,14 @@ character.Register(CharacterState.Normal, "Deploy", MyDeployMethod);
 
 #### Transit (Dangerous)
 To force the state machine to transit from outside the class, use Transit method. This method is usually used if you want to customize the state machine (e.g. adding a skill).
-**Danger**
-No protection on whether the transition is valid. (Like from Dead to Stunned is not valid but you can do this)
+
+
+<u>No protection on whether the transition is valid</u>. (Like from Dead to Stunned is not valid but you can do this)
+
 Remember the method terminates whatever the character is currently doing. Think about all the previous state/status your character could be in, do state check yourself, and remember to retransit to 'Normal' states (usually) after your work is done.
-**Notice**
-If you want to terminate a cast animation, use Perform("EndCasting", ...) instead of Transit(CharacterState.Normal);
+
+If you want to terminate a cast animation, use <u>Perform("EndCasting", ...)</u> instead of Transit(CharacterState.Normal);
+
 ```
 // signature: Transit(CharacterState nextState)
 Transit(CharacterState.Stunned);
@@ -36,8 +39,9 @@ Transit(CharacterState.Stunned);
 
 #### Switch Coroutine (Dangerous)
 To add some delay/animation/tween, code your coroutine and use SwitchCoroutine to make it happen.
-**Danger**:
-No protection for previous coroutine that the character is working on. It will be instantly stopped and discarded.
+
+<u>No protection for previous coroutine that the character is working on</u>. It will be instantly stopped and discarded.
+
 ```
 // signature: SwitchCoroutine(Coroutine newCoroutine)
 Coroutine c = StartCoroutine(PlayShowOffAnimation(2.0f));
@@ -46,21 +50,16 @@ SwitchCoroutine(c);
 
 
 ## Built-in Functions and Transitions
+
 #### Valid Actions
+
 By default, these actions under certain states are valid.
-- CharacterState.Normal
-    Attack
-    Stun
-    Die
-    StopMovement // helper function, set velocity to zero
-- CharacterState.Stunned
-    Wake
-    Stun
-    Die
-- CharacterState.Casting
-    EndCasting
-    Stun
-    Die
+
+- CharacterState.Normal {Attack, Stun, Die, StopMovement}
+- CharacterState.Stunned {Wake, Stun, Die}
+- CharacterState.Casting {EndCasting, Stun, Die}
+
+StopMovement is helper function setting a character velocity to zero
 
 #### State Transitions
 - Attack will change the state to 'Casting'
@@ -68,8 +67,7 @@ By default, these actions under certain states are valid.
 - Wake will change the state to 'Normal'
 - EndCasting will change the state to 'Normal', if not stunned or killed while casting
 
-**Rule**: Any attack/skillcast/deploy should put the character state to 'Casting' (and check if the transition is valid yourself), then use Perform('EndCasting',..) to safely recover character state after your animation or something finishes.
-
+Rule: Any attack/skillcast/deploy should put the character state to 'Casting' (and check if the transition is valid yourself), then <u>use Perform('EndCasting',..)</u> to safely recover character state after your animation or something finishes.
 
 
 ## Elements
